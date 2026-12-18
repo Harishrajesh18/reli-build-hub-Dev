@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Blueprint Control Plane Palette */
+    --bg: #0b0f14;
+    --bg-2: #111821;
+    --fg: #eef2f6;
+    --fg-2: #b9c3cf;
+    --muted: #8a99ad;
+    --line: rgba(238, 242, 246, 0.12);
+    --accent: #f59e0b;
+    --accent-2: #38bdf8;
+
+    --display: 'Space Grotesk', system-ui, sans-serif;
+    --text: 'Inter', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --gutter: clamp(1rem, 3vw, 2.5rem);
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+    --page-bg: var(--bg);
+    --page-fg: var(--fg);
+    --page-muted: var(--muted);
+    --page-line: var(--line);
+    --page-accent: var(--accent);
+
+    /* Shadcn / Tailwind semantic tokens aligned to Blueprint theme */
+    --background: 214 29% 6%;
+    --foreground: 210 33% 95%;
+
+    --card: 214 32% 10%;
+    --card-foreground: 210 33% 95%;
+
+    --popover: 214 32% 10%;
+    --popover-foreground: 210 33% 95%;
+
+    --primary: 38 92% 50%;
+    --primary-foreground: 214 29% 6%;
+
+    --secondary: 215 24% 15%;
+    --secondary-foreground: 210 33% 95%;
+
+    --muted: 215 24% 15%;
+    --muted-foreground: 214 18% 66%;
+
+    --accent-hsl: 199 89% 60%;
+    --accent-foreground: 214 29% 6%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 33% 95%;
+
+    --border: 215 22% 18%;
+    --input: 215 24% 15%;
+    --ring: 38 92% 50%;
+
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    background-color: var(--page-bg);
+    color: var(--page-fg);
+    font-family: var(--text);
+    @apply antialiased overflow-x-hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--display);
+    letter-spacing: -0.025em;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--mono);
+  }
+
+  ::selection {
+    background-color: var(--page-accent);
+    color: var(--page-bg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--page-accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .blueprint-grid {
+    background-image:
+      linear-gradient(to right, rgba(238, 242, 246, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(238, 242, 246, 0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .blueprint-panel {
+    background-color: rgba(17, 24, 33, 0.85);
+    border: 1px solid var(--page-line);
+    border-radius: 0.5rem;
+  }
+
+  .section-rule {
+    border-top: 1px solid var(--page-line);
+  }
+
+  .section-kicker {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--page-accent);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Word-mask reveal helper */
+  .w {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  .w > span {
+    display: inline-block;
+  }
+
+  [data-hero-line] {
+    display: block;
+    overflow: hidden;
+  }
+
+  [data-hero-line] > span {
+    display: inline-block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
